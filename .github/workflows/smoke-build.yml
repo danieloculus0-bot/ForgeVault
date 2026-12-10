@@ -1,4 +1,4 @@
-name: ForgeVault smoke and build
+name: ForgeVault source smoke
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
         run: python -m pytest -q tests/test_storage.py
 
   smoke-windows:
-    name: Windows smoke test and EXE build
+    name: Windows source smoke test
     runs-on: windows-latest
     steps:
       - name: Checkout
@@ -57,17 +57,3 @@ jobs:
       - name: Verify vault integrity and concurrency on Windows
         shell: pwsh
         run: .\.venv\Scripts\python.exe -m pytest -q tests/test_storage.py
-
-      # The optional SVG-to-ICO script uses CairoSVG, which requires a native
-      # Cairo DLL not present on clean windows-latest runners. PyInstaller can
-      # build the executable without an icon. Keep brand conversion manual until
-      # a dependency-free, tested image pipeline is available.
-      - name: Build ForgeVault.exe
-        shell: pwsh
-        run: .\scripts\Build-ForgeVaultExe.ps1
-
-      - name: Upload Windows EXE artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ForgeVault-Windows-Exe
-          path: dist/ForgeVault.exe
